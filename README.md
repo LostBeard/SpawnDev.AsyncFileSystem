@@ -25,7 +25,7 @@ using SpawnDev.AsyncFileSystem;
 using SpawnDev.AsyncFileSystem.BrowserWASM;
 
 // Get the OPFS root directory
-var fs = new AsyncFSFileSystemDirectoryHandle();
+var fs = await AsyncFSFileSystemDirectoryHandle.Create();
 
 // Write and read files — persists across page reloads
 await fs.Write("data/config.json", """{"setting": true}""");
