@@ -7,7 +7,7 @@
 		<Nullable>enable</Nullable>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<Version>2.3.1</Version>
-		<PackageReleaseNotes>v2.3.0 - SpawnDev.SpawnJS 3 (one crossing per call); consumers pinning SpawnJS 2.x get NU1605, move to 3.0.2+. Fixed: AsyncFSNative never raised IAsyncFS.FileSystemChanged; it now raises Created/Changed/Deleted at the same points as the browser (OPFS) implementation, after the file is closed. ASyncFSEntryInfo strings default to "" instead of null.</PackageReleaseNotes>
+		<PackageReleaseNotes>v2.3.1 - Fixed: AsyncFSFileSystemDirectoryHandle, started as a background service, ended the program in a browser that refuses the page a file system (some private windows). Ready completes now, Refused says why, Exists says no, reading and writing throw an IOException. v2.3.0 - SpawnDev.SpawnJS 3 (one crossing per call); consumers pinning SpawnJS 2.x get NU1605, move to 3.0.2+. Fixed: AsyncFSNative never raised IAsyncFS.FileSystemChanged; it now raises Created/Changed/Deleted at the same points as the browser (OPFS) implementation, after the file is closed. ASyncFSEntryInfo strings default to "" instead of null.</PackageReleaseNotes>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<EmbedAllSources>true</EmbedAllSources>
