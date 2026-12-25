@@ -1,4 +1,5 @@
-﻿using SpawnDev.SpawnJS.JSObjects;
+﻿using System.Diagnostics.CodeAnalysis;
+using SpawnDev.SpawnJS.JSObjects;
 using SpawnDev.SpawnJS.Toolbox;
 using System.Text.Json;
 
@@ -24,6 +25,7 @@ namespace SpawnDev.AsyncFileSystem
         Task Write(string path, Stream data);
         Task Write(string path, string data);
         Task Write(string path, byte[] data);
+        [RequiresUnreferencedCode(JsonOfAnyClass.Message), RequiresDynamicCode(JsonOfAnyClass.Message)]
         Task WriteJSON(string path, object data, JsonSerializerOptions? jsonSerializerOptions = null);
 
         Task Append(string path, Stream data);
@@ -32,6 +34,7 @@ namespace SpawnDev.AsyncFileSystem
 
         Task<byte[]> ReadBytes(string path);
         Task<string> ReadText(string path);
+        [RequiresUnreferencedCode(JsonOfAnyClass.Message), RequiresDynamicCode(JsonOfAnyClass.Message)]
         Task<T> ReadJSON<T>(string path, JsonSerializerOptions? jsonSerializerOptions = null);
 
         Task<Stream> ReadStream(string path);

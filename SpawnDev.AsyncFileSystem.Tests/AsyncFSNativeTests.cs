@@ -7,7 +7,7 @@ namespace SpawnDev.AsyncFileSystem.Tests;
 /// <summary>
 /// AsyncFSNative against a real folder on disk. Each test gets its own temp folder.
 /// </summary>
-public class AsyncFSNativeTests
+public partial class AsyncFSNativeTests
 {
     string _root = "";
     AsyncFSNative _fs = null!;
@@ -103,5 +103,21 @@ public class AsyncFSNativeTests
         Assert.That(e.Name, Is.Not.Null);
         Assert.That(e.Directory, Is.Not.Null);
         Assert.That(e.FullPath, Is.Not.Null);
+    }
+
+    public record Note(string Title, int Stars, List<string> Tags);
+    [System.Text.Json.Serialization.JsonSerializable(typeof(Note))]
+    partial class NoteContext : System.Text.Json.Serialization.JsonSerializerContext { }
+
+    /// <summary>The way for a trimmed application, and the one with reflection, write and read the same file.</summary>
+    [Test]
+    public async Task JsonWithATypeInfo_IsTheSameFileAsWithoutOne()
+    {
+        var note = new Note("Größe \"3\"", 5, ["a", "b"]); IAsyncFS fs = _fs;
+        await fs.WriteJSON("with.json", note, NoteContext.Default.Note); await fs.WriteJSON("without.json", note);
+        Assert.That(await fs.ReadBytes("with.json"), Is.EqualTo(await fs.ReadBytes("without.json")));
+        foreach (var read in new[] { await fs.ReadJSON("without.json", NoteContext.Default.Note), await fs.ReadJSON<Note>("with.json") })
+        { Assert.That((read.Title, read.Stars), Is.EqualTo((note.Title, note.Stars))); Assert.That(read.Tags, Is.EqualTo(note.Tags)); }
+        Assert.That(_events, Has.Count.EqualTo(2)); Assert.ThrowsAsync<FileNotFoundException>(() => fs.ReadJSON("none.json", NoteContext.Default.Note));
     }
 }

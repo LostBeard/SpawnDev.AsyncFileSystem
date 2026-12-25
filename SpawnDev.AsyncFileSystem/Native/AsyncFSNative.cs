@@ -1,4 +1,5 @@
-﻿using SpawnDev.SpawnJS.Toolbox;
+﻿using System.Diagnostics.CodeAnalysis;
+using SpawnDev.SpawnJS.Toolbox;
 using System.Text.Json;
 using File = System.IO.File;
 
@@ -250,6 +251,7 @@ namespace SpawnDev.AsyncFileSystem.Native
             return ret;
         }
 
+        [RequiresUnreferencedCode(JsonOfAnyClass.Message), RequiresDynamicCode(JsonOfAnyClass.Message)]
         public async Task<T> ReadJSON<T>(string path, JsonSerializerOptions? jsonSerializerOptions = null)
         {
             var txt = await ReadText(path);
@@ -314,6 +316,7 @@ namespace SpawnDev.AsyncFileSystem.Native
             OnFileSystemChanged(FileSystemChangeType.Changed, path);
         }
 
+        [RequiresUnreferencedCode(JsonOfAnyClass.Message), RequiresDynamicCode(JsonOfAnyClass.Message)]
         public async Task WriteJSON(string path, object data, JsonSerializerOptions? jsonSerializerOptions = null)
         {
             var fPath = GetFullPath(path, true);

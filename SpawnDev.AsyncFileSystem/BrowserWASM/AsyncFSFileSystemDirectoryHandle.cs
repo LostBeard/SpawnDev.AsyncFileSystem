@@ -1,4 +1,5 @@
-﻿using SpawnDev.SpawnJS;
+﻿using System.Diagnostics.CodeAnalysis;
+using SpawnDev.SpawnJS;
 using SpawnDev.SpawnJS.JSObjects;
 using SpawnDev.SpawnJS.Toolbox;
 using System.Text.Json;
@@ -401,6 +402,7 @@ namespace SpawnDev.AsyncFileSystem.BrowserWASM
         /// <param name="data"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
+        [RequiresUnreferencedCode(JsonOfAnyClass.Message), RequiresDynamicCode(JsonOfAnyClass.Message)]
         public async Task WriteJSON(string path, object data, JsonSerializerOptions? jsonSerializerOptions = null)
         {
             using var fileHandle = await RootOrThrow.GetPathFileHandle(path, true);
@@ -486,6 +488,7 @@ namespace SpawnDev.AsyncFileSystem.BrowserWASM
         /// <param name="path"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
+        [RequiresUnreferencedCode(JsonOfAnyClass.Message), RequiresDynamicCode(JsonOfAnyClass.Message)]
         public async Task<T> ReadJSON<T>(string path, JsonSerializerOptions? jsonSerializerOptions = null)
         {
             using var fileHandle = await RootOrThrow.GetPathFileHandle(path, false);
@@ -563,7 +566,7 @@ namespace SpawnDev.AsyncFileSystem.BrowserWASM
             return new Uint8Array(arrayBuffer);
         }
         /// <inheritdoc/>
-        public async Task<T> ReadTypedArray<T>(string path) where T : TypedArray
+        public async Task<T> ReadTypedArray<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] T>(string path) where T : TypedArray
         {
             using var fileHandle = await RootOrThrow.GetPathFileHandle(path, false);
             if (fileHandle == null) throw new FileNotFoundException();

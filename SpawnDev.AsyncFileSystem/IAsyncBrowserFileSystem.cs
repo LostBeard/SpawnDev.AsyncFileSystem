@@ -1,4 +1,5 @@
-﻿using SpawnDev.SpawnJS.JSObjects;
+﻿using System.Diagnostics.CodeAnalysis;
+using SpawnDev.SpawnJS.JSObjects;
 using SpawnDev.SpawnJS.Toolbox;
 using BlazorFile = SpawnDev.SpawnJS.JSObjects.File;
 
@@ -48,7 +49,7 @@ namespace SpawnDev.AsyncFileSystem
         /// <param name="path"></param>
         /// <returns></returns>
         /// <exception cref="FileNotFoundException"></exception>
-        Task<T> ReadTypedArray<T>(string path) where T : TypedArray;
+        Task<T> ReadTypedArray<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] T>(string path) where T : TypedArray;
         /// <summary>
         /// Read the data from the file as File
         /// </summary>
