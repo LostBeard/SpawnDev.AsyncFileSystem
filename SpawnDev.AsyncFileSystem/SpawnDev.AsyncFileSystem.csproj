@@ -9,6 +9,8 @@
 		<Version>2.4.0</Version>
 		<IsTrimmable>true</IsTrimmable>
 		<IsAotCompatible>true</IsAotCompatible>
+		<!-- what a trimmed app would lose without a word ends the build -->
+		<WarningsAsErrors>$(WarningsAsErrors);IL2026;IL2046;IL2055;IL2057;IL2059;IL2060;IL2062;IL2063;IL2065;IL2067;IL2068;IL2070;IL2072;IL2073;IL2075;IL2077;IL2080;IL2087;IL2090;IL2091;IL2095;IL2111;IL3050;IL3051;IL3056</WarningsAsErrors>
 		<PackageReleaseNotes>v2.3.1 - Fixed: AsyncFSFileSystemDirectoryHandle, started as a background service, ended the program in a browser that refuses the page a file system (some private windows). Ready completes now, Refused says why, Exists says no, reading and writing throw an IOException. Needs SpawnJS 3.0.20: before it, Safari stored the whole memory of the program when .NET bytes were written to a stream, and whole buffers for parts of them. v2.3.0 - SpawnDev.SpawnJS 3 (one crossing per call); consumers pinning SpawnJS 2.x get NU1605, move to 3.0.2+. Fixed: AsyncFSNative never raised IAsyncFS.FileSystemChanged; it now raises Created/Changed/Deleted at the same points as the browser (OPFS) implementation, after the file is closed. ASyncFSEntryInfo strings default to "" instead of null.</PackageReleaseNotes>
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>

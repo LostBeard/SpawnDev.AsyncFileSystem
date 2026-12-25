@@ -101,6 +101,7 @@ if (JS.IsWindow)
 
     var asyncOPFS = await AsyncFSFileSystemDirectoryHandle.Create();
     await StreamTests.Run(asyncOPFS);
+    await BrowserChecks.Run(asyncOPFS);
 
     var asyncNative = new AsyncFSNative();
     await StreamTests.Run(asyncNative);
